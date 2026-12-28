@@ -29,50 +29,53 @@
     const col = cfg.colors;
     pctx.setTransform(1, 0, 0, 1, 0, 0);
     pctx.clearRect(0, 0, cw, ch);
+    pctx.imageSmoothingEnabled = true;
 
-    const s = (ch / 240) * 1.42;
-    const px = facing > 0 ? cw * 0.44 : cw * 0.56;
+    const s = (ch / 240) * 5.1;
+    const px = facing > 0 ? cw * 0.45 : cw * 0.55;
     const py = ch - ch * 0.085;
+    const cy = py - ch * 0.42;
 
     // aura
-    const gg = pctx.createRadialGradient(px, py - 70 * s, 4, px, py - 70 * s, 140 * s);
+    const gg = pctx.createRadialGradient(px, cy, 4, px, cy, ch * 0.68);
     gg.addColorStop(0, charId === 'sonic' ? 'rgba(72,180,255,0.5)' : 'rgba(255,70,110,0.48)');
     gg.addColorStop(0.55, charId === 'sonic' ? 'rgba(45,110,255,0.17)' : 'rgba(190,40,85,0.17)');
     gg.addColorStop(1, 'rgba(0,0,0,0)');
     pctx.fillStyle = gg;
-    pctx.beginPath(); pctx.arc(px, py - 68 * s, 140 * s, 0, TAU); pctx.fill();
+    pctx.beginPath(); pctx.arc(px, cy, ch * 0.68, 0, TAU); pctx.fill();
 
     // speed arcs
     pctx.save();
-    pctx.translate(px, py - 58 * s);
+    pctx.translate(px, py - ch * 0.3);
     pctx.strokeStyle = withAlpha(col.glow, 0.3);
-    pctx.lineWidth = 4.5;
+    pctx.lineWidth = Math.max(3, ch * 0.018);
     pctx.lineCap = 'round';
-    pctx.setLineDash([16, 18]);
-    pctx.beginPath(); pctx.arc(0, 0, 72 * s, -2.55, -1.15); pctx.stroke();
+    pctx.setLineDash([ch * 0.07, ch * 0.075]);
+    pctx.beginPath(); pctx.arc(0, 0, ch * 0.37, -2.55, -1.15); pctx.stroke();
     pctx.strokeStyle = 'rgba(255,220,110,0.3)';
-    pctx.beginPath(); pctx.arc(0, 0, 82 * s, 0.35, 1.2); pctx.stroke();
+    pctx.beginPath(); pctx.arc(0, 0, ch * 0.42, 0.35, 1.2); pctx.stroke();
     pctx.setLineDash([]);
     pctx.restore();
 
     // decorative golden ring
     pctx.save();
-    pctx.translate(facing > 0 ? cw - 56 : 56, 46);
+    pctx.translate(facing > 0 ? cw - cw * 0.155 : cw * 0.155, ch * 0.19);
     pctx.rotate(facing > 0 ? -0.35 : 0.35);
     pctx.strokeStyle = '#ffd447';
-    pctx.lineWidth = 8;
+    pctx.lineWidth = Math.max(5, ch * 0.032);
     pctx.shadowColor = 'rgba(255,190,50,0.85)';
     pctx.shadowBlur = 14;
-    pctx.beginPath(); pctx.ellipse(0, 0, 21, 14, 0, 0, TAU); pctx.stroke();
+    pctx.beginPath(); pctx.ellipse(0, 0, ch * 0.088, ch * 0.058, 0, 0, TAU); pctx.stroke();
     pctx.shadowBlur = 0;
     pctx.strokeStyle = '#fff3b0'; pctx.lineWidth = 2.4;
-    pctx.beginPath(); pctx.ellipse(0, 0, 21, 14, 0, Math.PI * 1.05, Math.PI * 1.62); pctx.stroke();
+    pctx.beginPath(); pctx.ellipse(0, 0, ch * 0.088, ch * 0.058, 0, Math.PI * 1.05, Math.PI * 1.62); pctx.stroke();
     pctx.restore();
 
     // ground shadow
     pctx.fillStyle = 'rgba(0,0,0,0.34)';
-    pctx.beginPath(); pctx.ellipse(px, py + 2, 54 * s, 10 * s, 0, 0, TAU); pctx.fill();
+    pctx.beginPath(); pctx.ellipse(px, py + 2, ch * 0.22, ch * 0.042, 0, 0, TAU); pctx.fill();
 
+    if (!SPRITES.ready) return;
     const fake = {
       charId, cfg, x: px, y: py, facing, state: 'idle', animTime: 0.65,
       vx: 0, vy: 0, runPhase: 0, invuln: 0, specialReady: false, index: 0
@@ -129,9 +132,9 @@
     for (const f of [fs, fh]) {
       ctx.save();
       ctx.fillStyle = 'rgba(0,0,0,0.32)';
-      ctx.beginPath(); ctx.ellipse(f.x, f.y + 3, 58, 11, 0, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(f.x, f.y + 3, 50, 10, 0, 0, TAU); ctx.fill();
       ctx.restore();
-      renderFighter(ctx, f, t, { scale: 1.12 });
+      renderFighter(ctx, f, t, { scale: 2.9 });
     }
     drawScreenFx(false);
   }
@@ -159,7 +162,7 @@
       c.globalCompositeOperation = 'screen';
       for (const tr of f.trail) {
         const a = clamp(1 - tr.age / 0.24, 0, 1) * 0.46;
-        const x = tr.x, y = tr.y - 50;
+        const x = tr.x, y = tr.y - 44;
         const gr = c.createRadialGradient(x, y, 2, x, y, 46);
         gr.addColorStop(0, `rgba(150,228,255,${a})`);
         gr.addColorStop(0.55, `rgba(48,138,255,${a * 0.55})`);
@@ -173,7 +176,7 @@
       c.save();
       c.globalCompositeOperation = 'screen';
       const dir = f.facing || 1;
-      const x0 = f.x - dir * 180, x1 = f.x - dir * 10, yy = f.y - 48;
+      const x0 = f.x - dir * 180, x1 = f.x - dir * 10, yy = f.y - 42;
       const g = c.createLinearGradient(x0, yy, x1, yy);
       g.addColorStop(0, 'rgba(60,150,255,0)');
       g.addColorStop(0.55, 'rgba(80,185,255,0.3)');
@@ -193,7 +196,7 @@
     const fade = prog < 0.5 ? (prog - 0.13) / 0.37 : (0.8 - prog) / 0.3;
     const isShadow = f.cfg.id === 'shadow';
     c.save();
-    c.translate(f.x + f.facing * 8, f.y - 54);
+    c.translate(f.x + f.facing * 6, f.y - 46);
     c.scale(f.facing, 1);
     c.globalCompositeOperation = 'screen';
     c.globalAlpha = clamp(fade, 0, 1);
@@ -201,12 +204,12 @@
     c.strokeStyle = withAlpha(f.cfg.colors.glow, 0.8);
     c.shadowColor = f.cfg.colors.glow;
     c.shadowBlur = 16;
-    c.lineWidth = isShadow ? 11 : 8;
-    c.beginPath(); c.arc(0, 0, 53, -0.98, 0.76); c.stroke();
+    c.lineWidth = isShadow ? 10 : 8;
+    c.beginPath(); c.arc(0, 0, 44, -0.98, 0.76); c.stroke();
     c.shadowBlur = 0;
     c.strokeStyle = 'rgba(255,255,255,0.85)';
     c.lineWidth = 3;
-    c.beginPath(); c.arc(0, 0, 48, -0.75, 0.5); c.stroke();
+    c.beginPath(); c.arc(0, 0, 39, -0.75, 0.5); c.stroke();
     c.restore();
   }
 
@@ -432,7 +435,7 @@
     const order = game.fighters.slice().sort((a, b) => a.y - b.y);
     for (const f of order) { drawGroundShadow(f); drawFighterTrails(ctx, f); }
     for (const f of order) {
-      renderFighter(ctx, f, t, { scale: 0.92 });
+      renderFighter(ctx, f, t, { scale: SPRITE_SCALE });
       drawAttackFx(ctx, f);
     }
     drawProjectiles(ctx, t);
