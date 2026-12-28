@@ -53,7 +53,7 @@ Then open `http://localhost:8000`.
 
 ## How it is built
 
-- Plain HTML, CSS, and JavaScript split into a few small files under `js/`.
+- Plain HTML, three CSS files, and JavaScript split into a few small files under `js/`.
 - One `<canvas>` for the arena, drawn at 1280×720 and scaled to fit the screen.
 - Characters, arena, effects, and sound are generated in code. There are no image or audio asset files.
 - Sound effects and the music loops use the Web Audio API. Audio starts after your first click or key press.
