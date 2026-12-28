@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sonic vs Shadow — Emerald Clash</title>
+  <meta name="description" content="Sonic vs Shadow: Emerald Clash. A fast fan-made browser fighting game. Steal rings, land chaos hits, and win the Emerald Altar.">
+  <meta name="theme-color" content="#070a20">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <div class="stage-area">
+      <div class="game-shell" id="gameShell">
+        <canvas id="gameCanvas" width="1280" height="720" role="img" aria-label="Sonic vs Shadow battle arena"></canvas>
+
+        <!-- Battle HUD -->
+        <div class="hud is-hidden" id="hud">
+          <div class="hud-side p1" id="p1Side">
+            <div class="hud-head">
+              <div class="hud-badge" id="p1Badge">S</div>
+              <div class="hud-ident">
+                <div class="hud-name-row">
+                  <span class="hud-name" id="p1Name">SONIC</span>
+                  <span class="win-dots" id="p1Wins"><i class="win-dot"></i><i class="win-dot"></i></span>
+                </div>
+                <div class="hud-sub" id="p1Sub">PLAYER 1</div>
+              </div>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">RINGS</span>
+              <div class="pips" id="p1Pips" aria-hidden="true"></div>
+              <span class="hud-count" id="p1Count">5</span>
+            </div>
+            <div class="hud-meter" id="p1MeterBox">
+              <span class="hud-label">CHAOS</span>
+              <div class="meter-track"><div class="meter-fill" id="p1Meter"></div></div>
+              <span class="meter-ready" id="p1Ready">READY</span>
+            </div>
+          </div>
+
+          <div class="hud-center">
+            <div class="hud-round" id="roundText">ROUND 1</div>
+            <div class="hud-target">FIRST TO 2 KOs</div>
+          </div>
+
+          <div class="hud-side p2" id="p2Side">
+            <div class="hud-head">
+              <div class="hud-badge" id="p2Badge">S</div>
+              <div class="hud-ident">
+                <div class="hud-name-row">
+                  <span class="hud-name" id="p2Name">SHADOW</span>
+                  <span class="win-dots" id="p2Wins"><i class="win-dot"></i><i class="win-dot"></i></span>
+                </div>
+                <div class="hud-sub" id="p2Sub">CPU · NORMAL</div>
+              </div>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">RINGS</span>
+              <div class="pips" id="p2Pips" aria-hidden="true"></div>
+              <span class="hud-count" id="p2Count">5</span>
+            </div>
+            <div class="hud-meter" id="p2MeterBox">
+              <span class="hud-label">CHAOS</span>
+              <div class="meter-track"><div class="meter-fill" id="p2Meter"></div></div>
+              <span class="meter-ready" id="p2Ready">READY</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="announce" id="announce" aria-live="polite">
+          <span class="announce-main" id="announceMain"></span>
+          <span class="announce-sub" id="announceSub"></span>
+        </div>
+
+        <!-- Main menu -->
+        <section class="overlay menu-overlay" id="menuOverlay" aria-label="Main menu">
+          <div class="menu-inner">
+            <div class="menu-hero">
+              <div class="eyebrow">EMERALD ALTAR PRESENTS</div>
+              <h1 class="logo">
+                <span class="logo-sonic">SONIC</span>
+                <span class="logo-vs">VS</span>
+                <span class="logo-shadow">SHADOW</span>
+              </h1>
+              <div class="logo-sub"><span>EMERALD CLASH</span></div>
+              <p class="tagline">Steal rings. Land chaos hits. First to 2 KOs takes the altar.</p>
+
+              <div class="fighters" id="fighterCards">
+                <button type="button" class="fighter-card selected" data-fighter="sonic" aria-pressed="true">
+                  <span class="portrait-wrap">
+                    <canvas class="portrait" id="portraitSonic" width="360" height="240" aria-hidden="true"></canvas>
+                    <span class="card-role" data-role="sonic">PLAYER 1</span>
+                    <span class="card-check" aria-hidden="true">✓</span>
+                    <span class="card-special">SPIN DASH</span>
+                  </span>
+                  <span class="card-info">
+                    <span class="card-name">SONIC</span>
+                    <span class="card-epithet">THE BLUE BLUR</span>
+                    <span class="stats">
+                      <span class="stat"><span>SPEED</span><span class="stat-bar"><i class="w-100"></i></span></span>
+                      <span class="stat"><span>JUMP</span><span class="stat-bar"><i class="w-80"></i></span></span>
+                      <span class="stat"><span>POWER</span><span class="stat-bar"><i class="w-60"></i></span></span>
+                      <span class="stat"><span>CHAOS</span><span class="stat-bar"><i class="w-80"></i></span></span>
+                    </span>
+                  </span>
+                </button>
+
+                <button type="button" class="fighter-card" data-fighter="shadow" aria-pressed="false">
+                  <span class="portrait-wrap">
+                    <canvas class="portrait" id="portraitShadow" width="360" height="240" aria-hidden="true"></canvas>
+                    <span class="card-role" data-role="shadow">CPU RIVAL</span>
+                    <span class="card-check" aria-hidden="true">✓</span>
+                    <span class="card-special">CHAOS SPEAR</span>
+                  </span>
+                  <span class="card-info">
+                    <span class="card-name">SHADOW</span>
+                    <span class="card-epithet">THE ULTIMATE LIFEFORM</span>
+                    <span class="stats">
+                      <span class="stat"><span>SPEED</span><span class="stat-bar"><i class="w-80"></i></span></span>
+                      <span class="stat"><span>JUMP</span><span class="stat-bar"><i class="w-80"></i></span></span>
+                      <span class="stat"><span>POWER</span><span class="stat-bar"><i class="w-100"></i></span></span>
+                      <span class="stat"><span>CHAOS</span><span class="stat-bar"><i class="w-100"></i></span></span>
+                    </span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <aside class="menu-panel">
+              <div class="panel-head">
+                <span class="setup-label">BATTLE SETUP</span>
+                <button type="button" class="pill-btn" id="btnSoundMenu" aria-pressed="true">SOUND: ON</button>
+              </div>
+
+              <div class="field">
+                <div class="field-label">MODE</div>
+                <div class="segmented" id="modeGroup" role="group" aria-label="Game mode">
+                  <button type="button" data-mode="cpu" class="active">1P VS CPU</button>
+                  <button type="button" data-mode="2p">2 PLAYERS</button>
+                </div>
+              </div>
+
+              <div class="field" id="difficultyField">
+                <div class="field-label">CPU LEVEL <span class="hint" id="difficultyHint">A fair fight</span></div>
+                <div class="segmented" id="difficultyGroup" role="group" aria-label="CPU difficulty">
+                  <button type="button" data-difficulty="easy">EASY</button>
+                  <button type="button" data-difficulty="normal" class="active">NORMAL</button>
+                  <button type="button" data-difficulty="hard">HARD</button>
+                </div>
+              </div>
+
+              <div class="matchup">
+                <span class="m-p1" id="matchP1">P1 · SONIC</span>
+                <span class="m-vs">VS</span>
+                <span class="m-p2" id="matchP2">CPU · SHADOW</span>
+              </div>
+
+              <div class="controls-grid">
+                <div class="control-col p1col" id="p1Controls">
+                  <h3>PLAYER 1 KEYS</h3>
+                  <div class="control-row"><span>Move</span><span><kbd>A</kbd><kbd>D</kbd></span></div>
+                  <div class="control-row"><span>Jump x2</span><span><kbd>W</kbd><kbd>W</kbd></span></div>
+                  <div class="control-row"><span>Drop down</span><span><kbd>S</kbd></span></div>
+                  <div class="control-row"><span>Strike / Chaos</span><span><kbd>F</kbd><kbd>G</kbd></span></div>
+                </div>
+                <div class="control-col p2col" id="p2Controls">
+                  <h3>RIVAL · SHADOW</h3>
+                  <p class="rival-note">Hits hard and throws a long-range Chaos Spear. Jump over the bolt or close the gap fast.</p>
+                  <span class="rival-tag">CPU CONTROLLED</span>
+                </div>
+              </div>
+
+              <button type="button" class="btn-start" id="btnStart">
+                <span class="start-main">START BATTLE</span>
+                <span class="start-hint">ENTER ↵</span>
+              </button>
+              <p class="tiny-note" id="menuNote">Solo: you are Player 1 and fight the rival CPU. A full Chaos meter unlocks your special move.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Battle corner buttons -->
+        <div class="battle-actions is-hidden" id="battleActions">
+          <button type="button" class="chip-btn" id="btnSoundBattle" aria-label="Toggle sound">SOUND ON</button>
+          <button type="button" class="chip-btn" id="btnPause" aria-label="Pause game">PAUSE</button>
+        </div>
+
+        <!-- Pause overlay -->
+        <section class="overlay pause-overlay is-hidden" id="pauseOverlay" aria-label="Paused">
+          <div class="pause-card">
+            <div class="kicker">TAKE FIVE</div>
+            <h2>PAUSED</h2>
+            <button type="button" class="btn-primary" id="btnResume">RESUME</button>
+            <button type="button" class="btn-ghost" id="btnRestart">RESTART MATCH</button>
+            <button type="button" class="btn-ghost" id="btnQuit">MAIN MENU</button>
+            <p class="tiny-note">Press Esc or P to resume.</p>
+          </div>
+        </section>
+
+        <!-- Result overlay -->
+        <section class="overlay result-overlay is-hidden" id="resultOverlay" data-theme="sonic" aria-label="Match result">
+          <div class="result-card">
+            <canvas class="result-portrait" id="resultPortrait" width="360" height="320" aria-hidden="true"></canvas>
+            <div class="result-info">
+              <div class="result-kicker" id="resultKicker">VICTORY</div>
+              <h2 class="result-title" id="resultTitle">SONIC WINS!</h2>
+              <p class="result-sub" id="resultSub">The Blue Blur rules the Emerald Altar.</p>
+
+              <div class="result-board">
+                <div class="rb-side">
+                  <span class="rb-name" id="resP1Name">SONIC</span>
+                  <span class="rb-role" id="resP1Role">PLAYER 1</span>
+                </div>
+                <div class="rb-score"><span id="resP1Score">2</span><em>—</em><span id="resP2Score">1</span></div>
+                <div class="rb-side rb-right">
+                  <span class="rb-name" id="resP2Name">SHADOW</span>
+                  <span class="rb-role" id="resP2Role">CPU</span>
+                </div>
+              </div>
+
+              <div class="result-stats" id="resultStats"></div>
+
+              <div class="result-actions">
+                <button type="button" class="btn-primary" id="btnRematch">REMATCH</button>
+                <button type="button" class="btn-ghost" id="btnChange">CHANGE FIGHTERS</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Touch controls (shown on touch devices during battle) -->
+      <div class="touch-controls" id="touchControls" role="group" aria-label="Touch controls">
+        <div class="touch-dpad">
+          <button type="button" class="touch-btn up" data-key="KeyW" aria-label="Jump">▲</button>
+          <button type="button" class="touch-btn left" data-key="KeyA" aria-label="Move left">◀</button>
+          <button type="button" class="touch-btn down" data-key="KeyS" aria-label="Drop down">▼</button>
+          <button type="button" class="touch-btn right" data-key="KeyD" aria-label="Move right">▶</button>
+        </div>
+        <div class="touch-actions">
+          <button type="button" class="touch-btn special" data-key="KeyG" aria-label="Chaos special move">CHAOS</button>
+          <button type="button" class="touch-btn attack" data-key="KeyF" aria-label="Strike">STRIKE</button>
+        </div>
+      </div>
+      <p class="rotate-hint" aria-hidden="true"><span class="rot-icon">↻</span>Rotate your phone sideways for a bigger arena.</p>
+    </div>
+
+    <footer class="stage-footer">
+      <span><strong>Tip:</strong> Ring pickups refill your rings. At zero rings, one clean hit is a KO.</span>
+      <span class="footer-keys"><kbd>P</kbd> Pause <span class="dot">•</span> <kbd>W</kbd><kbd>W</kbd> Double jump <span class="dot">•</span> Two players share one keyboard.</span>
+    </footer>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/fighter.js"></script>
+  <script src="js/combat.js"></script>
+  <script src="js/flow.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
