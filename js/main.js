@@ -127,8 +127,15 @@
   window.addEventListener('touchstart', () => { document.body.classList.add('is-touch'); }, { passive: true, once: true });
 
   // ---------------------------------------------------------------- boot + loop
-  drawPortrait($('portraitSonic'), 'sonic', 1);
-  drawPortrait($('portraitShadow'), 'shadow', -1);
+  function refreshPortraits() {
+    if (!SPRITES.ready) return;
+    drawPortrait($('portraitSonic'), 'sonic', 1);
+    drawPortrait($('portraitShadow'), 'shadow', -1);
+    if (game.scene === 'battle' && game.phase === 'over' && game.winner) {
+      drawPortrait($('resultPortrait'), game.winner.charId, 1);
+    }
+  }
+  refreshPortraits();
   updateMenuUI();
   syncSoundUI();
 
@@ -154,4 +161,4 @@
   requestAnimationFrame(frame);
 
   // Small hook for debugging and automated checks.
-  window.__SVS__ = { game, CHARACTERS, DIFFICULTY, PLATFORMS, FLOOR_Y, startBattle, goMenu, setPaused, beginRound, finishMatch };
+  window.__SVS__ = { game, CHARACTERS, DIFFICULTY, PLATFORMS, FLOOR_Y, SPRITES, startBattle, goMenu, setPaused, beginRound, finishMatch };

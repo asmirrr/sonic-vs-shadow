@@ -55,10 +55,15 @@ Then open `http://localhost:8000`.
 
 - Plain HTML, three CSS files, and JavaScript split into a few small files under `js/`.
 - One `<canvas>` for the arena, drawn at 1280×720 and scaled to fit the screen.
-- Characters, arena, effects, and sound are generated in code. There are no image or audio asset files.
+- Fighters use two small sprite sheets (`assets/sonic.png` and `assets/shadow.png`). The arena, effects, and sound are generated in code. There is no audio asset file.
 - Sound effects and the music loops use the Web Audio API. Audio starts after your first click or key press.
 - Fonts: [Bangers](https://fonts.google.com/specimen/Bangers) and [Rajdhani](https://fonts.google.com/specimen/Rajdhani) are loaded from Google Fonts. Both are under the SIL Open Font License 1.1.
 
+## Credits
+
+- Fighter sprites: [Mod.Gen Project Team](https://archive.org/details/sonic-the-hedgehog_20221205) (fan sprite sheets, used here with credit).
+- Arena art, effects, game code, and sound: made for this project.
+
 ## Fan project note
 
-This is a free, non-commercial fan project. It is not affiliated with or endorsed by SEGA. Sonic the Hedgehog and Shadow the Hedgehog belong to SEGA. All code, drawings, and sounds in this repository were made for this project.
+This is a free, non-commercial fan project. It is not affiliated with or endorsed by SEGA. Sonic the Hedgehog and Shadow the Hedgehog belong to SEGA. Fighter sprite art belongs to its creators. The other code, drawings, and sounds in this repository were made for this project.
